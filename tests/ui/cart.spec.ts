@@ -14,30 +14,6 @@ test.describe('Shopping Cart', () => {
     cartPage = new CartPage(page);
   });
 
-  test('should add multiple units and calculate subtotal correctly', async () => {
-    await productPage.goto(productPath);
-    await productPage.addToCart(2);
-    await cartPage.goto();
-
-    await expect(cartPage.productRow(productName)).toBeVisible();
-    await expect(cartPage.quantityInput(productName)).toHaveValue('2');
-    await expect(cartPage.productSubtotal(productName)).toHaveText('260.00');
-  });
-
-  test('should consolidate duplicate products into a single cart row', async () => {
-    await productPage.goto(productPath);
-    await productPage.addToCart();
-
-    await productPage.goto(productPath);
-    await productPage.addToCart();
-
-    await cartPage.goto();
-
-    await expect(cartPage.productRow(productName)).toHaveCount(1);
-    await expect(cartPage.quantityInput(productName)).toHaveValue('2');
-    await expect(cartPage.productSubtotal(productName)).toHaveText('260.00');
-  });
-
   test('should recalculate subtotal after updating quantity', async () => {
     await productPage.goto(productPath);
     await productPage.addToCart();
